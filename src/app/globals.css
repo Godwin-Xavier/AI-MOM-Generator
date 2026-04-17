@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ============ Enterprise Design Tokens ============ */
+:root {
+  /* Light theme (default) */
+  --bg-canvas: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f1f3f9;
+  --bg-subtle: #f8fafc;
+  --border-default: #e4e7ef;
+  --border-strong: #d4d9e4;
+  --border-subtle: #eef0f6;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-muted: #94a3b8;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --accent-soft-strong: rgba(79, 70, 229, 0.14);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.1);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.1);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.1);
+  --violet: #8b5cf6;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.12), 0 8px 16px rgba(15, 23, 42, 0.06);
+  --ring: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+html.dark {
+  --bg-canvas: #0a0e1a;
+  --bg-surface: #0f1524;
+  --bg-elevated: #141a2b;
+  --bg-muted: #1a2236;
+  --bg-subtle: #111829;
+  --border-default: #1f293f;
+  --border-strong: #2c3654;
+  --border-subtle: #182037;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.12);
+  --accent-soft-strong: rgba(129, 140, 248, 0.2);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --violet: #a78bfa;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.4);
+  --ring: 0 0 0 3px rgba(129, 140, 248, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection { background: var(--accent-soft-strong); color: var(--text-primary); }
+
+/* ============ Tiptap Editor ============ */
+.ProseMirror {
+  outline: none !important;
+  min-height: 480px;
+  padding: 3rem 3.5rem;
+  color: var(--text-primary);
+  line-height: 1.75;
+  font-size: 15px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.ProseMirror > * + * { margin-top: 0.85em; }
+
+.ProseMirror p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 0.85em;
+}
+
+.ProseMirror h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.4em;
+  margin-top: 1.2em;
+  letter-spacing: -0.03em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4em;
+  margin-top: 1.4em;
+  letter-spacing: -0.02em;
+}
+
+.ProseMirror h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.3em;
+  margin-top: 1.2em;
+}
+
+.ProseMirror ul, .ProseMirror ol {
+  padding-left: 1.6em;
+  margin-bottom: 1em;
+  color: var(--text-secondary);
+}
+.ProseMirror ul { list-style-type: disc; }
+.ProseMirror ol { list-style-type: decimal; }
+
+/* Bullet list style variants (data-list-style attribute) */
+.ProseMirror ul[data-list-style="disc"]   { list-style-type: disc !important; }
+.ProseMirror ul[data-list-style="circle"] { list-style-type: circle !important; }
+.ProseMirror ul[data-list-style="square"] { list-style-type: square !important; }
+
+/* Ordered list style variants */
+.ProseMirror ol[data-list-style="decimal"]     { list-style-type: decimal !important; }
+.ProseMirror ol[data-list-style="lower-alpha"] { list-style-type: lower-alpha !important; }
+.ProseMirror ol[data-list-style="upper-alpha"] { list-style-type: upper-alpha !important; }
+.ProseMirror ol[data-list-style="lower-roman"] { list-style-type: lower-roman !important; }
+.ProseMirror ol[data-list-style="upper-roman"] { list-style-type: upper-roman !important; }
+
+/* Nested lists — alternate bullet styles for depth */
+.ProseMirror ul ul { list-style-type: circle; }
+.ProseMirror ul ul ul { list-style-type: square; }
+.ProseMirror ol ol { list-style-type: lower-alpha; }
+.ProseMirror ol ol ol { list-style-type: lower-roman; }
+
+.ProseMirror li { margin-bottom: 0.4em; padding-left: 0.25em; }
+.ProseMirror li::marker { color: var(--accent); font-weight: 600; }
+.ProseMirror li p { margin-bottom: 0.25em; }
+
+.ProseMirror strong { color: var(--text-primary); font-weight: 700; }
+.ProseMirror em { color: var(--violet); font-style: italic; }
+
+.ProseMirror code {
+  background: var(--bg-muted);
+  color: var(--accent);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5em 0 0.5em 1.25rem;
+  color: var(--text-tertiary);
+  font-style: italic;
+  background: var(--accent-soft);
+  border-radius: 0 6px 6px 0;
+  margin: 1em 0;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 2rem 0;
+}
+
+.ProseMirror a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.ProseMirror table {
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  width: 100%;
+  font-size: 0.92em;
+  border-radius: 8px;
+  overflow: visible; /* must be visible for resize handles to show outside table */
+  border: 1px solid var(--border-default);
+  table-layout: fixed; /* fixed layout respects explicit column widths */
+}
+.ProseMirror th, .ProseMirror td {
+  border: 1px solid var(--border-default);
+  padding: 0.6em 0.9em;
+  text-align: left;
+  vertical-align: top;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  min-width: 60px;
+  white-space: normal;
+  position: relative;
+}
+.ProseMirror th {
+  background: var(--bg-muted);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.ProseMirror td {
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.ProseMirror tr:nth-child(even) td {
+  background: var(--bg-subtle);
+}
+
+/* ── Column resize handle (Tiptap injects .column-resize-handle) ── */
+.ProseMirror .column-resize-handle {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ProseMirror .column-resize-handle::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: transparent;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+.ProseMirror .column-resize-handle:hover::after,
+.ProseMirror.resize-cursor .column-resize-handle::after {
+  background: var(--accent);
+}
+
+/* Cursor feedback while dragging */
+.ProseMirror.resize-cursor,
+.ProseMirror.resize-cursor * {
+  cursor: col-resize !important;
+}
+
+/* Selected cell highlight */
+.ProseMirror .selectedCell {
+  background: var(--accent-soft) !important;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Tiptap table wrapper (needed for overflow during resize) */
+.tableWrapper {
+  overflow-x: auto;
+  margin: 1.2em 0;
+}
+
+/* ============ Scrollbars ============ */
+.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+  border: 2px solid var(--bg-canvas);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============ Animations ============ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--accent-soft-strong); }
+  70% { box-shadow: 0 0 0 10px rgba(129, 140, 248, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-pulse-ring { animation: pulse-ring 2s infinite; }
+
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-muted) 0%, var(--bg-subtle) 50%, var(--bg-muted) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.gradient-mesh {
+  background:
+    radial-gradient(at 20% 0%, var(--accent-soft) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+    radial-gradient(at 40% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+}
+
+/* ============ Utility Classes ============ */
+.surface { background: var(--bg-surface); border: 1px solid var(--border-default); }
+.surface-muted { background: var(--bg-muted); }
+.surface-elevated { background: var(--bg-elevated); border: 1px solid var(--border-default); box-shadow: var(--shadow-sm); }
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  color: var(--text-secondary);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+.btn-ghost:hover { background: var(--bg-muted); color: var(--text-primary); }
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  transition: all 0.15s ease;
+}
+.btn-secondary:hover { background: var(--bg-muted); color: var(--text-primary); border-color: var(--border-strong); }
+
+input.input-base, textarea.input-base {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+input.input-base:focus, textarea.input-base:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+input.input-base::placeholder, textarea.input-base::placeholder { color: var(--text-muted); }
+
+.divider { background: var(--border-default); }
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-muted);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-default);
+  box-shadow: 0 1px 0 var(--border-default);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+.chip-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft-strong); }
+.chip-success { background: var(--success-soft); color: var(--success); border-color: var(--success-soft); }
+.chip-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-soft); }
